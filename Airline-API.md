@@ -14,7 +14,7 @@
 #### Search routes
 `GET /search/routes`<br>
 
-Parameters<br>
+Query parameters<br>
 
 |__Name__|__Type__|__Description__|
 |--------|--------|---------------|
@@ -50,7 +50,97 @@ Response<br>
 {
     "status": "success",
     "data": {
-    	"created_route_id": 15467
+        "route_id": 15467
     }
 }
 ```
+
+#### Edit a route _Administrator only_
+`PUT /routes/<route_id>`<br>
+
+Example
+```json
+{
+    "departure_airport": "Kyiv Boryspil International Airport"
+}
+```
+Response<br>
+`Status 200 ok`
+```json
+{
+    "status": "success",
+    "data": {
+        "route_id": 15467
+    }
+}
+```
+
+### Flights
+#### List all flights
+`GET /flights`
+#### Get flight with specific id
+`GET /frights/<flight_id>`
+#### Search flights
+`GET /search/flights`<br>
+
+Query parameters<br>
+
+|__Name__|__Type__|__Description__|
+|--------|--------|---------------|
+|`from`|`string`|Departure airport.|
+|`to`|`string`|Destination airport.|
+|`departure_time`|`string` in format `HH:MM:SS`|Departure time.|
+|`arrival_time`|`string` in format `HH:MM:SS`|Arrival time.|
+
+#### Create a flight _Administrator only_
+`POST /flights/add`
+
+Parameters<br>
+
+|__Name__|__Type__|__Description__|
+|--------|--------|---------------|
+|`departure_time`|`string` in format `HH:MM:SS`|**Required** Departure time of the flight|
+|`arrival_time`|`string` in format `HH:MM:SS`|**Required** Arrival time of the flight|
+|`route_id`|`int`|**Required** Route of the flight|
+|`pilot_id`|`int`|**Required** Captain of the flight|
+|`airplane_id`|`int`|**Required** Airplane of the flight|
+
+Example
+```json
+{
+    "departure_time": "05:30:00",
+    "arrival_time": "11:00:00",
+    "route_id": 15467,
+    "pilot_id": 25,
+    "airplane_id": 157
+}
+```
+Respone<br>
+`Status 201 created`
+```json
+{
+    "status": "success",
+    "data": {
+        "flight_id": 14898
+    }
+}
+```
+#### Cancel a flight _Administrator only_
+`DELETE /flights/<flight_id>`<br>
+
+**WARNING: this action cannot be undone, and email for all passengers will be sent**
+
+### Tickets
+This actions only for authorized user
+#### List tickets of user
+`GET /tickets`
+#### Get ticket with specific id
+`GET /tickets/<ticket_id>` 
+#### Buy a ticket
+`POST /tickets/<flight_id>`
+
+Parameters<br>
+
+|__Name__|__Type__|__Description__|
+|--------|--------|---------------|
+|`seat`|`string`|**Required** Seat identifier|
