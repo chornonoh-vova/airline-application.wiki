@@ -30,16 +30,16 @@ Parameters<br>
 
 |__Name__|__Type__|__Description__|
 |--------|--------|---------------|
-|`departure_airport`|`string`|**Required** Route departure airport|
-|`destination_airport`|`string`|**Required** Route arrival airport|
+|`departureAirport`|`string`|**Required** Route departure airport|
+|`destinationAirport`|`string`|**Required** Route arrival airport|
 |`price`|`double`|**Required** Ticket price on this route(in dollars)|
 |`duration`|`string` in format `HH:MM:SS`|**Required** Duration of the flight on this route|
 
 Example
 ```json
 {
-    "departure_airport": "Kyiv Boryspil International Airport",
-    "destination_airport": "Antwerp Airport",
+    "departureAirport": "Kyiv Boryspil International Airport",
+    "destinationAirport": "Antwerp Airport",
     "price": 500,
     "duration": "05:30:00"
 }
@@ -50,7 +50,7 @@ Response<br>
 {
     "status": "success",
     "data": {
-        "route_id": 15467
+        "routeId": 15467
     }
 }
 ```
@@ -70,7 +70,7 @@ Response<br>
 {
     "status": "success",
     "data": {
-        "route_id": 15467
+        "routeId": 15467
     }
 }
 ```
@@ -89,8 +89,8 @@ Query parameters<br>
 |--------|--------|---------------|
 |`from`|`string`|Departure airport.|
 |`to`|`string`|Destination airport.|
-|`departure_time`|`string` in format `HH:MM:SS`|Departure time.|
-|`arrival_time`|`string` in format `HH:MM:SS`|Arrival time.|
+|`departureTime`|`string` in format `HH:MM:SS`|Departure time.|
+|`arrivalTime`|`string` in format `HH:MM:SS`|Arrival time.|
 
 #### Create a flight _Administrator only_
 `POST /flights/add`
@@ -99,20 +99,20 @@ Parameters<br>
 
 |__Name__|__Type__|__Description__|
 |--------|--------|---------------|
-|`departure_time`|`string` in format `HH:MM:SS`|**Required** Departure time of the flight|
-|`arrival_time`|`string` in format `HH:MM:SS`|**Required** Arrival time of the flight|
-|`route_id`|`int`|**Required** Route of the flight|
-|`pilot_id`|`int`|**Required** Captain of the flight|
-|`airplane_id`|`int`|**Required** Airplane of the flight|
+|`departureTime`|`string` in format `HH:MM:SS`|**Required** Departure time of the flight|
+|`arrivalTime`|`string` in format `HH:MM:SS`|**Required** Arrival time of the flight|
+|`routeId`|`int`|**Required** Route of the flight|
+|`pilotId`|`int`|**Required** Captain of the flight|
+|`airplaneId`|`int`|**Required** Airplane of the flight|
 
 Example
 ```json
 {
-    "departure_time": "05:30:00",
-    "arrival_time": "11:00:00",
-    "route_id": 15467,
-    "pilot_id": 25,
-    "airplane_id": 157
+    "departureTime": "05:30:00",
+    "arrivalTime": "11:00:00",
+    "routeId": 15467,
+    "pilotId": 25,
+    "airplaneId": 157
 }
 ```
 Respone<br>
@@ -121,7 +121,7 @@ Respone<br>
 {
     "status": "success",
     "data": {
-        "flight_id": 14898
+        "flightId": 14898
     }
 }
 ```
