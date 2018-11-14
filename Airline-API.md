@@ -89,7 +89,8 @@ Query parameters<br>
 |--------|--------|---------------|
 |`from`|`string` in format `HH:MM:SS`|Departure time.|
 |`to`|`string` in format `HH:MM:SS`|Arrival time.|
-|`order`|`string`|The sort order. One of `asc` or `desc`. Default: `desc`|
+|`sort`|`string`|The sort field, one of: `to`, `from`, `none`. Default: `none`|
+|`order`|`string`|The sort order if `sort` parameter is provided. One of `asc` or `desc`. Default: `desc`| 
 
 #### Create a flight _Administrator only_
 `POST /flights/add`
