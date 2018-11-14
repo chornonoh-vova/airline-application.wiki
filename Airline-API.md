@@ -87,10 +87,8 @@ Query parameters<br>
 
 |__Name__|__Type__|__Description__|
 |--------|--------|---------------|
-|`from`|`string`|Departure airport.|
-|`to`|`string`|Destination airport.|
-|`departureTime`|`string` in format `HH:MM:SS`|Departure time.|
-|`arrivalTime`|`string` in format `HH:MM:SS`|Arrival time.|
+|`from`|`string` in format `HH:MM:SS`|Departure time.|
+|`to`|`string` in format `HH:MM:SS`|Arrival time.|
 
 #### Create a flight _Administrator only_
 `POST /flights/add`
