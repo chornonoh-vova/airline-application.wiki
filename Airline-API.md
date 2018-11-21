@@ -144,3 +144,45 @@ Parameters<br>
 |__Name__|__Type__|__Description__|
 |--------|--------|---------------|
 |`seat`|`string`|**Required** Seat identifier|
+
+### Authentification
+#### Obtain session key for user
+`POST /login`
+
+Parameters<br>
+
+|__Name__|__Type__|__Description__|
+|--------|--------|---------------|
+|`email`|`string`|**Required** User email|
+|`password`|`string`|**Required** Users password(SHA-256 encoded)|
+
+#### Register new user
+`POST /register`
+
+Parameters<br>
+
+|__Name__|__Type__|__Description__|
+|--------|--------|---------------|
+|`email`|`string`|**Required** User email|
+|`password`|`string`|**Required** Users password(SHA-256 encoded)|
+
+#### User's logout
+`POST /logout`
+
+Parameters<br>
+
+|__Name__|__Type__|__Description__|
+|--------|--------|---------------|
+|`sessionKey`|`string`|**Required** Session key to release|
+
+#### Add or update passenger info for user
+`POST /users/<userId>/passengerInfo`
+
+Parameters<br>
+
+|__Name__|__Type__|__Description__|
+|--------|--------|---------------|
+|`lastName`|`string`|**Required** Last name|
+|`firstName`|`string`|**Required** First name|
+|`address`|`string`|**Required** Address|
+|`phoneNumber`|`string`|**Required** Phone number|
