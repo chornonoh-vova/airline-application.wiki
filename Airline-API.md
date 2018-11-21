@@ -10,7 +10,7 @@
 #### List all avalaible routes
 `GET /routes`
 #### Get route with specific ID
-`GET /routes/<route_id>`
+`GET /routes/<routeId>`
 #### Search routes
 `GET /search/routes`<br>
 
@@ -56,7 +56,7 @@ Response<br>
 ```
 
 #### Edit a route _Administrator only_
-`PUT /routes/<route_id>`<br>
+`PUT /routes/<routeId>`<br>
 
 Example
 ```json
@@ -79,7 +79,7 @@ Response<br>
 #### List all flights
 `GET /flights`
 #### Get flight with specific id
-`GET /frights/<flight_id>`
+`GET /frights/<flightId>`
 #### Search flights
 `GET /search/flights`<br>
 
@@ -126,7 +126,7 @@ Respone<br>
 }
 ```
 #### Cancel a flight _Administrator only_
-`DELETE /flights/<flight_id>`<br>
+`DELETE /flights/<flightId>`<br>
 
 **WARNING: this action cannot be undone, and email for all passengers will be sent**
 
@@ -135,9 +135,9 @@ This actions only for authorized user
 #### List tickets of user
 `GET /tickets`
 #### Get ticket with specific id
-`GET /tickets/<ticket_id>` 
+`GET /tickets/<ticketId>`
 #### Buy a ticket
-`POST /tickets/<flight_id>`
+`POST /tickets/<flightId>`
 
 Parameters<br>
 
